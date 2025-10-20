@@ -17,14 +17,15 @@ struct ContentView: View {
     
     @State var selection: Emoji = .😂
     var body: some View {
-        VStack(spacing: 0) {
-            Text("Current Emoji Below")
+        
+        
+        VStack{
+            Text("YOUR EMOJI IS")
                 .font(.system(size: 35, weight: .bold))
             
             
             Text(selection.rawValue)
                 .font(.system(size: 150))
-                .padding(.bottom, 20)
             
             Picker("Select Emoji",selection: $selection){
                 ForEach(Emoji.allCases, id:    \.self){
@@ -32,11 +33,13 @@ struct ContentView: View {
                 }
             }
             .pickerStyle(.palette)
-            .padding(.top, 0)
-            .padding(.bottom, 0)
             
             
         }
+            
+        
+        
+        
     }
     
     
